@@ -109,6 +109,11 @@
  :padding-left #(xlg-pad)
  :vertical-align baseline)
 
+;; sanitize.lass resets navigation lists inside :where(), which the rule
+;; above outranks.
+((nav (:or ul ol))
+ :padding-left 0)
+
 
 (blockquote 
  :border-left 2px solid #(text)
