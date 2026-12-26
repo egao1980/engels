@@ -204,6 +204,14 @@
   (ok (string= "start" (decl-value (find-rule "th") "text-align")))
   (ok (null (decl-value (find-rule "thead th") "text-align")) "the thead rule adds no side of its own"))
 
+(deftest nav-lists-flush
+  ;; sanitize's nav reset sits in :where(), so the Marx list indent beat it (#5).
+  (ok (string= "40px" (decl-value (find-rule "ul,ol") "padding-left")) "other lists stay indented")
+  (ok (string= "0" (decl-value (find-rule "nav ul,nav ol") "padding-left")))
+  (ok (< (position (find-rule "ul,ol") (top-rules))
+         (or (position (find-rule "nav ul,nav ol") (top-rules)) -1))
+      "after the rule it overrides"))
+
 (deftest golden-rules
   (ok (string= (lines "a:hover, a:focus {"
                       "  color: var(--engels-link-hover);"
