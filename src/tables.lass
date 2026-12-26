@@ -8,12 +8,15 @@
 (thead
  (th 
   :border 0
-  :border-bottom 2px solid #(dividers)
-  :text-align left))
+  :border-bottom 2px solid #(dividers)))
 
 (tr 
  :margin-bottom #(sm-pad))
 
+
+; Row headers too: browsers centre a th by default.
+(th
+ :text-align start)
 
 ((:or
   th

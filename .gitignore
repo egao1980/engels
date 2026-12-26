@@ -9,3 +9,4 @@
 cl-repo.lock
 .cl-repository/
 .DS_Store
+*.lass-includes

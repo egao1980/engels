@@ -1,9 +1,9 @@
-;;;; engels 0.2.1: Marx, the classless CSS framework, as LASS on the cl-stack
+;;;; engels 0.2.2: Marx, the classless CSS framework, as LASS on the cl-stack
 ;;;; (css-protocol model, css-backend-lass compiler). Slice H4h-0b-2 of
 ;;;; cl-stack/docs/capabilities/css.md.
 
 (defsystem "engels"
-  :version "0.2.1"
+  :version "0.2.2"
   :author "Nikolai Matiushev"
   :license "MIT"
   :description "LASS counterpart of Marx - classless CSS framework, light and dark, on css-protocol"

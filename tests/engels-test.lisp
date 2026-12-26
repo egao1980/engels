@@ -199,6 +199,11 @@
     (ok (null (search "@import" text)))
     (ok (null (search "</" text)))))
 
+(deftest table-headers-start-aligned
+  ;; Browsers centre a th by default; a row header (tbody th) was left centred (#3).
+  (ok (string= "start" (decl-value (find-rule "th") "text-align")))
+  (ok (null (decl-value (find-rule "thead th") "text-align")) "the thead rule adds no side of its own"))
+
 (deftest golden-rules
   (ok (string= (lines "a:hover, a:focus {"
                       "  color: var(--engels-link-hover);"
